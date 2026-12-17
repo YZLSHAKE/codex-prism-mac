@@ -7,7 +7,8 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BASE_VERSION, UI_PARTS, compileRuntimeBundle } from '../src/runtime/bundle-compiler.mjs';
+import { BASE_VERSION, UI_PARTS, compileRuntimeBundle, readUpdateFiles } from '../src/runtime/bundle-compiler.mjs';
+import {supportImages,readSupportCode} from '../src/runtime/support-codes.mjs';
 import { SPECTRUM } from '../src/config/spectrum.mjs';
 import { transferWallpaper } from '../src/daemon/wallpaper-media.mjs';
 import { normalizeConfig } from '../src/config/schema.mjs';
@@ -16,8 +17,7 @@ import { inspectPrismLayout } from './layout.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright-core');
 const previous = process.env.PRISM_PREVIOUS_DIR;
 const previousCompiler = previous ? await import(pathToFileURL(path.join(previous,'src/runtime/bundle-compiler.mjs')).href) : null;
-const uiSources = () => Object.fromEntries(UI_PARTS.map(name =>
-  [name,fs.readFileSync(new URL('../src/runtime/'+name,import.meta.url),'utf8')]));
+const uiSources = readUpdateFiles;
 const launch = process.env.PRISM_BROWSER_PATH
   ? { executablePath:process.env.PRISM_BROWSER_PATH } : { channel:'chrome' };
 let browser;
@@ -78,7 +78,9 @@ test('System shows local support codes only on request and leaves starring to Gi
   await page.setViewportSize({width:1060,height:550});
   await page.keyboard.press('Alt+Shift+p');
   await page.locator('[data-tab=system]').click();
-  const repo='https://github.com/XiGuaOhh/codex-prism';
+  const repo='https://github.com/YZLSHAKE/codex-prism-mac';
+  assert.equal(await page.getByText('支持 Mac 版开发',{exact:true}).count(),1);
+  assert.equal(await page.getByRole('link',{name:/XiGuaOhh/}).getAttribute('href'),'https://github.com/XiGuaOhh/codex-prism');
   const star=page.getByRole('link',{name:'GitHub Star'});
   assert.equal(await star.getAttribute('href'),repo);
   assert.equal(await star.getAttribute('target'),'_blank');
@@ -94,14 +96,16 @@ test('System shows local support codes only on request and leaves starring to Gi
   assert.equal(await code.getAttribute('src'),null);
   await open.press('Enter');
   assert.equal(await open.getAttribute('aria-expanded'),'true');
-  for (const [method,w,h] of [['微信赞赏',1037,1037],['支付宝',1080,1620],['微信赞赏',1037,1037]]) {
+  for (const [method,id] of [['微信赞赏','wechat'],['支付宝','alipay'],['微信赞赏','wechat']]) {
     const option=page.getByRole('button',{name:method,exact:true});
     await option.press('Space');
     assert.equal(await option.getAttribute('aria-pressed'),'true');
-    assert.deepEqual(await code.evaluate(async img=>{
+    const expected=readSupportCode(supportImages.find(a=>a.key===id));
+    assert.ok(expected);
+    assert.ok(await code.evaluate(async (img,url)=>{
       await img.decode();
-      return [img.src.startsWith('data:image/'),img.naturalWidth,img.naturalHeight];
-    }),[true,w,h]);
+      return img.src===url && img.naturalWidth===img.naturalHeight && img.naturalWidth>0;
+    },expected));
     const box=await page.locator('.support-paper').boundingBox();
     assert.ok(box.y>0 && box.y+box.height<=550 && box.width===box.height);
   }
@@ -2917,4 +2921,33 @@ test('macOS native status ignores old work and requires evidence of a final repl
   assert.notEqual(await island.getAttribute('data-phase',{timeout:900}).catch(()=>null),'done');
   await page.evaluate(()=>document.querySelector('main > div[data-talvt-turn-state] article').setAttribute('data-final-response','true'));
   await page.waitForSelector('#codex-prism-task-island[data-phase=done]',{timeout:2500});
+});
+
+if(previousCompiler?.BASE_VERSION==='0.3.4') test('Mac codes and recipient change together across a 0.3.4 update and rollback',async t=>{
+  const cfg={language:'en',motionLevel:'off',mascot:{enabled:false}};
+  const compile=previousCompiler.compileRuntimeBundle;
+  const page=await fixture(t,cfg,html,compile);
+  const qr=page.locator('.support-code img');
+  const oldDir=path.join(previous,'src/runtime/support');
+  const original=[['wechat.png','png'],['alipay.jpg','jpeg']].map(([file,mime])=>
+    'data:image/'+mime+';base64,'+fs.readFileSync(path.join(oldDir,file)).toString('base64'));
+  const check=async (title,images)=>{
+    await page.keyboard.press('Alt+Shift+p');
+    await page.locator('[data-tab=system]').click();
+    assert.equal(await page.getByText(title,{exact:true}).count(),1);
+    await page.locator('.project-sponsor').click();
+    for (const [index,name] of ['WeChat','Alipay'].entries()){
+      await page.getByRole('button',{name,exact:true}).click();
+      assert.ok(await qr.evaluate(async(img,src)=>{await img.decode();return img.src===src;},images[index]));
+    }
+  };
+  const mount=async update=>{
+    await page.evaluate(source=>Function('location',source)({protocol:'app:',host:'-',pathname:'/index.html',search:''}),compile(cfg,update).script);
+  };
+  await check('Support XiGuaOhh',original);
+  const files=readUpdateFiles();
+  await mount({version:BASE_VERSION,files});
+  await check('Support the Mac port',supportImages.map(a=>readSupportCode(a)));
+  await mount(null);
+  await check('Support XiGuaOhh',original);
 });

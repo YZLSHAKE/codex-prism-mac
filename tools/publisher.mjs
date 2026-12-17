@@ -3,7 +3,7 @@ import {createPublicKey} from 'node:crypto';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {UI_PARTS,BASE_VERSION,compileRuntimeBundle} from '../src/runtime/bundle-compiler.mjs';
+import {readUpdateFiles,BASE_VERSION,compileRuntimeBundle} from '../src/runtime/bundle-compiler.mjs';
 import {ASSET,digest,payloadFor,verifyPackage} from '../src/updates/release.mjs';
 
 function keychain(action,input) {
@@ -20,7 +20,7 @@ if(process.argv[2]==='init'){
   fs.writeFileSync(pin,pem,{flag:'wx'});
   console.log('Publisher',digest(pem));
 }else if(process.argv[2]==='pack'){
-  const files=Object.fromEntries(UI_PARTS.map(name=>[name,fs.readFileSync(new URL('../src/runtime/'+name,import.meta.url),'utf8')]));
+  const files=readUpdateFiles();
   const payload=payloadFor(BASE_VERSION,files);
   const raw=JSON.stringify({payload,signature:keychain('sign',payload)});
   compileRuntimeBundle(undefined,verifyPackage(raw,BASE_VERSION));

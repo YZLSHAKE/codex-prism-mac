@@ -1,4 +1,4 @@
-/* Codex Prism Dock · GPL-3.0-only · 2026-12-14 */
+/* Codex Prism Dock · GPL-3.0-only · Mac support codes 2026-12-17 */
 :host {
   position:fixed; z-index:2147483640; width:38px; height:36px; pointer-events:none;
   -webkit-app-region:no-drag; user-select:none; text-align:start; color:var(--ink-primary);
@@ -186,15 +186,7 @@ svg { flex:none; }
   .support-panel { gap:9px; }
   .support-paper { width:min(100%,208px); }
 }
-.support-code { position:relative; aspect-ratio:1; overflow:hidden; }
-.support-code img { display:block; position:absolute; max-width:none; height:auto; }
-/* Frame the code on each original poster. Keep a white margin on all four sides. */
-.support-code img[data-method=wechat] {
-  width:calc(100% * 1037 / 424); left:calc(-100% * 306 / 424); top:calc(-100% * 166 / 424);
-}
-.support-code img[data-method=alipay] {
-  width:calc(100% * 1080 / 752); left:calc(-100% * 164 / 752); top:calc(-100% * 559 / 752);
-}
+.support-code img { display:block; width:100%; aspect-ratio:1; object-fit:contain; }
 
 .font-sample { font-size:17px; min-height:40px; margin:0; overflow-wrap:anywhere; }
 .font-input { padding:9px 10px; background:var(--recessed); border:1px solid var(--hairline); border-radius:9px; min-width:0; }

@@ -42,6 +42,6 @@ Prism loads scripts through a private debugging pipe. These scripts can access c
 
 ## License and credits
 
-This unofficial macOS port is based on [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.3.3, derived from [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism). OpenAI and the upstream authors do not endorse this port. The support codes and Star link in the panel belong to the upstream project.
+This unofficial macOS port is based on [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.3.3, derived from [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism). OpenAI and the upstream authors do not endorse this port. Starting with v0.3.5, optional tips support YZLSHAKE’s work on the Mac port and the Star link points to this repository. All features are free. Rolling back to v0.3.4 restores the upstream author’s sponsorship panel.
 
 Licensed under [GPL-3.0-only](LICENSE). See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for modifications and credits.

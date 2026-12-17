@@ -1,4 +1,4 @@
-/* Codex Prism · GPL-3.0-only · 2026-12-14
+/* Codex Prism · GPL-3.0-only · Mac sponsorship update 2026-12-17
  * Keep the port scoped to one closure. The previous build must dispose before
  * any replacement factories or listeners are created. */
 import crypto from 'node:crypto';
@@ -34,18 +34,31 @@ function readPart(name) {
   return cache.get(name).source;
 }
 
-// Signed updates supply only the fixed list of UI sources. The wrapper, target
-// checks, packaged assets and host protocol always come from the installation.
+function macSupportCodes() {
+  return Object.fromEntries(supportImages.map(asset => [asset.key, readSupportCode(asset)]));
+}
+
+// The 0.3.4 host supplies the upstream codes in catalogs.support. Keep the Mac
+// codes in the signed UI so rollback restores the previous recipient as well.
+export function readUpdateFiles() {
+  const codes = macSupportCodes();
+  if (Object.values(codes).some(code => !code)) throw Error('Missing or modified Mac support code');
+  const files = Object.fromEntries(UI_PARTS.map(name => [name, readPart(name)]));
+  files['dock-views.js'] = 'catalogs.macSupport = ' + JSON.stringify(codes) + ';\n' + files['dock-views.js'];
+  return files;
+}
+
+// The wrapper, target checks and host protocol always come from the installation.
 export function compileRuntimeBundle(initialConfig = createDefaultConfig(), update = null) {
   if (!update) UI_PARTS.forEach(readPart);
   if (!lastTemplate || lastTemplate.update !== update) {
     const part = update ? name => update.files[name] : readPart;
-    const support = Object.fromEntries(supportImages.map(asset => [asset.key, readSupportCode(asset)]));
+    const macSupport = update ? undefined : macSupportCodes();
     // Ship only the poster to idle windows. The daemon sends the MP4 on selection.
     const jpeg = readSpectrumAsset(spectrumPoster);
     const videoPreview = jpeg ? 'data:image/jpeg;base64,' + jpeg.toString('base64') : '';
     const data = JSON.stringify({ scenes: SCENES, habitats: HABITATS, maxLibrary: MAX_LIBRARY,
-      support, spectrum: SPECTRUM, videoPreview });
+      macSupport, spectrum: SPECTRUM, videoPreview });
     const body = `(() => {
       'use strict';
       const win = window, doc = document;

@@ -1,4 +1,4 @@
-/* macOS port · modified 2026-12-16 · GPL-3.0-only */
+/* macOS port · modified 2026-12-17 · GPL-3.0-only */
 /* Codex Prism Dock · GPL-3.0-only · 2026-12-14
  * Only trusted paths go into SVG. Filenames and labels are always text nodes. */
 const paths = {
@@ -532,7 +532,7 @@ function mascotView(ui) {
   ];
 }
 function supportCard(ui) {
-  const repo = 'https://github.com/XiGuaOhh/codex-prism';
+  const repo = 'https://github.com/YZLSHAKE/codex-prism-mac';
   const star = el('a','chip project-star',icon('star',15),'GitHub Star');
   Object.assign(star, { href:repo, target:'_blank', rel:'noopener noreferrer', title:repo });
   star.dataset.focus='project-star';
@@ -547,8 +547,10 @@ function supportCard(ui) {
   const address = el('code','source',repo);
   address.hidden=true;
   const actions = el('div','project-actions',star);
-  const group = card(heading(text('支持上游作者 XiGuaOhh','Support XiGuaOhh'),copy),actions,address);
-  const codes = catalogs.support || {};
+  const group = card(heading(text('支持 Mac 版开发','Support the Mac port'),copy),
+    note(text('赞助将用于支持 YZLSHAKE 维护 Mac 版。所有功能免费，赞助自愿。',
+      'Tips support YZLSHAKE’s work on the Mac port. All features are free.')),actions,address);
+  const codes = catalogs.macSupport || {};
   const methods = [['wechat',text('微信赞赏','WeChat')],['alipay',text('支付宝','Alipay')]]
     .filter(([id])=>codes[id]);
   if (!methods.length) return group;
@@ -565,8 +567,8 @@ function supportCard(ui) {
     methods.forEach(([key],i)=>pressed(picker.children[i],id===key));
     const wechat = id==='wechat';
     qr.alt=wechat ? text('微信赞赏码','WeChat reward code') : text('支付宝收款码','Alipay payment code');
-    hint.textContent=wechat ? text('用微信扫一扫，蟹蟹喵！','Scan with WeChat. Thank you!') :
-      text('用支付宝扫一扫，蟹蟹喵！','Scan with Alipay. Thank you!');
+    hint.textContent=wechat ? text('请用微信扫码，感谢支持！','Scan with WeChat. Thank you!') :
+      text('请用支付宝扫码，感谢支持！','Scan with Alipay. Thank you!');
     qr.dataset.method=id;
     qr.src=codes[id];
   }
@@ -700,6 +702,8 @@ function systemView(ui) {
       line(text('开关面板','Toggle dock'),el('kbd','','⌥ ⇧ P')),
       line(text('切换页签','Switch tab'),el('kbd','','1 – 5')),line(text('收起面板','Close'),el('kbd','','Esc'))),
     card(heading('Codex Prism',el('span','metric','GPL-3.0')),
+      Object.assign(el('a','source',text('上游项目 · XiGuaOhh / Codex Prism','Upstream · XiGuaOhh / Codex Prism')),
+        {href:'https://github.com/XiGuaOhh/codex-prism',target:'_blank',rel:'noopener noreferrer'}),
       note(text('非官方移植，原作来自 RMvdesi / Obsidian Prism。','Unofficial port of Obsidian Prism by RMvdesi.')),
       el('code','source','github.com/RMvdesi/obsidian-prism'),
       note('0DNANCY · AG Pulse · LLYSH-HANNARI · yiheng8023 · chimney'),

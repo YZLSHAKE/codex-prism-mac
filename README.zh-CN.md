@@ -42,6 +42,6 @@ Prism 通过私有调试管道加载脚本，能访问聊天界面内容，请�
 
 ## 许可与致谢
 
-本项目是 [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.3.3 的非官方 macOS 移植版，原作来自 [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism)。未获 OpenAI 或上游作者背书。当前面板中的赞助码和 Star 链接属于上游项目。
+本项目是 [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.3.3 的非官方 macOS 移植版，原作来自 [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism)。未获 OpenAI 或上游作者背书。自 v0.3.5 起，面板中的赞助码用于支持 Mac 版维护者 YZLSHAKE，Star 链接指向本仓库。所有功能免费，赞助自愿。回退至 v0.3.4 会恢复上游作者的赞助入口。
 
 采用 [GPL-3.0-only](LICENSE)。修改记录与第三方署名见 [NOTICE](NOTICE) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

@@ -192,3 +192,8 @@ conversation.js. The bundled payment images remain the upstream author's.
 Adapted XiGuaOhh/codex-prism v0.3.3 UI updates and tests for the Mac
 private pipe. Added a separate Mac release feed and publisher key, a macOS
 Keychain signing tool, multi-window activation and offline rollback.
+
+2026-12-17 macOS derivative 0.3.5 · GPL-3.0-only
+The Mac sponsorship panel and Star link now identify Mac maintainer YZLSHAKE.
+Mac support images travel with the signed interface and roll back with it.
+Upstream project links and credits remain in the System panel.
