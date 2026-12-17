@@ -1,0 +1,16 @@
+{
+  "name": "codex-prism-mac",
+  "version": "0.3.4",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "TMPDIR=$(realpath \"$TMPDIR\") node --test test/*.test.mjs",
+    "test:renderer": "node --test --test-skip-pattern='shortcut icon card' test/renderer.browser.mjs",
+    "update:init": "node tools/publisher.mjs init",
+    "update:pack": "node tools/publisher.mjs pack",
+    "update:reset": "node tools/reset-ui.mjs",
+    "build": "bash mac/build.sh"
+  }
+}
