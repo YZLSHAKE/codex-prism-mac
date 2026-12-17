@@ -1,47 +1,149 @@
-# Codex Prism for macOS
+<p align="center">
+  <img src="docs/images/cover.jpg" width="100%" alt="Codex Prism for macOS · Apple Silicon" />
+</p>
 
-English · [简体中文](README.zh-CN.md)
+<h1 align="center">Codex Prism for macOS</h1>
 
-Add glass effects, color themes, image and video wallpapers, a task status bar, and pixel companions to the ChatGPT / Codex desktop client on Apple Silicon. This experimental port uses a separate launcher and leaves the original app bundle unchanged.
+<p align="center">
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/YZLSHAKE/codex-prism-mac?style=flat-square&color=7966DE&label=release" /></a>
+  <img alt="macOS 13 or later, Apple Silicon" src="https://img.shields.io/badge/macOS_13%2B-Apple_Silicon-252936?style=flat-square" />
+  <a href="https://nodejs.org/en/download"><img alt="Node.js 22 or later" src="https://img.shields.io/badge/Node.js-22%2B-2B836C?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-4879C9?style=flat-square" /></a>
+</p>
 
-## Install and launch
+<p align="center">
+  <a href="README.zh-CN.md"><b>简体中文</b></a> · English　｜　
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/latest/download/Codex-Prism-Mac.zip"><b>Download for Mac ↓</b></a> ·
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases">Releases</a> ·
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/issues">Report an issue</a>
+</p>
 
-You need an Apple Silicon Mac, [Node.js 22 or later](https://nodejs.org/en/download), and a compatible official client. Keep `ChatGPT.app` or `Codex.app` in `/Applications` or `~/Applications`.
+Give the ChatGPT / Codex desktop client a glass composer that catches the light as your pointer moves. Pick a quiet palette for daytime, switch to a video wallpaper at night, and glance at the top of the window to see whether a task is editing, testing or waiting for you.
 
-Select **Code → Download ZIP** in this repository. Extract the archive and keep the folder intact. Once your tasks finish, quit the client with **⌘Q**, then choose one method below. You can run Prism without `npm install`.
+An unofficial Mac port maintained by **YZLSHAKE**. Prism launches the official client without modifying its app bundle. To return to the original interface, quit and reopen the client from its own icon.
+
+[Install](#install) · [Gallery](#gallery) · [Try it](#try-it) · [Updates](#updates) · [FAQ](#faq) · [Development](#development)
+
+## Install
+
+You need an **Apple Silicon Mac, macOS 13 or later, [Node.js 22+](https://nodejs.org/en/download)** and a compatible official desktop client. Keep `ChatGPT.app` or `Codex.app` in `/Applications` or `~/Applications`. Run `node -v` in Terminal to check your Node version.
+
+1. [Download Codex-Prism-Mac.zip](https://github.com/YZLSHAKE/codex-prism-mac/releases/latest/download/Codex-Prism-Mac.zip), unzip it and drag **Codex Prism.app** to Applications.
+2. Save your work and wait for active tasks to finish. Press **⌘Q** to quit ChatGPT / Codex completely. Closing a window can leave the client running.
+3. Open **Codex Prism**. Press **⌥⇧P** (Option + Shift + P) to open the panel and **Esc** to close it. You can keep the launcher in your Mac Dock.
+
+> The app is ad hoc signed and has no Apple notarization. macOS may block the first launch. Check the source and compare your download against `SHA256SUMS.txt` on the [release page](https://github.com/YZLSHAKE/codex-prism-mac/releases/latest). You can also review and run the source below.
+
+<details>
+<summary><b>Run from source or build the app yourself</b></summary>
+
+Choose **Code → Download ZIP**, extract the archive and keep the folder intact. You can run Prism without `npm install`. Quit the official client before starting.
 
 | Method | Steps |
 | --- | --- |
-| Double-click | Open `启动 Prism.command` in the extracted folder. Close Terminal once it confirms the connection. |
-| Terminal | Open Terminal in the repository root, alongside `launch.mjs`, and run `node launch.mjs`. |
-| Build a Mac app | Install Xcode Command Line Tools and run `npm run build` in the repository root. Extract `outputs/Codex-Prism-Mac.zip`, drag `Codex Prism.app` to Applications, and launch it from there. |
+| Double-click | Open `启动 Prism.command`. Close Terminal after the connection succeeds. |
+| Terminal | Run `node launch.mjs` from the folder containing that file. |
+| Build the app | Install Xcode Command Line Tools, run `npm run build` and extract `outputs/Codex-Prism-Mac.zip`. |
 
-Build the Mac app if you want a launcher in your Dock. It still requires Node.js and uses an ad hoc signature for local use. It has not been notarized by Apple. No Homebrew formula or one-click installer is available yet.
+The built app still requires Node.js. If you only want the colors, open [native-themes.html](native-themes.html) from the downloaded source in a browser. Copy the theme code into the client’s appearance settings. Back up your current colors first.
 
-Press **Option + Shift + P** to open the panel and **Esc** to close it. To return to the original interface, quit with **⌘Q** and reopen the official app from its own icon. Settings, wallpaper copies, and logs live in `~/.codex-prism`.
+</details>
 
-## UI updates and rollback
+## Gallery
 
-Press **Option + Shift + P → System → Live UI updates → Check for updates**. Prism contacts the Mac repository’s GitHub Releases feed only on request. After confirmation it downloads the UI package, verifies the publisher signature, and switches all windows. You can restore the previous UI once, offline, from the same panel. Settings and wallpapers stay in place.
+### A different view behind your editor
 
-Install version 0.3.4 or later to get the updater. Launcher and service upgrades require a full installation. If the panel stops opening, quit the client and run `npm run update:reset` from the source directory. This backs up the update cache. Start Prism again to use the bundled interface.
+Open **Gallery → Scenes** to try Aurora, Afterglow, Moonrise, Haze, Dunes or Lagoon. Choose **Prism Spectrum** for a bundled 12-second video loop. Import your own image or video and adjust dimming, blur and panel opacity separately.
 
-## Repository contents
+<p align="center"><img src="docs/images/gallery.gif" width="800" alt="Switching between skies and landscapes in Prism Gallery" /></p>
 
-| Path | Purpose |
+| Glass and color | Pixel companions |
 | --- | --- |
-| `启动 Prism.command`, `launch.mjs` | Locate Node.js, verify the client, and start Prism |
-| `src/` | Themes, effects, companions, window communication, and settings |
-| `mac/` | Swift launcher, icon source, and build script |
-| `assets/` | Bundled video wallpapers and preview |
-| `native-themes.html` | Offline palette picker. Open it in a browser to copy a theme code without running Prism |
-| `tools/` | Maintainer signing tools and offline recovery command |
-| `test/` | Unit tests and simulated desktop UI tests |
+| [![Charcoal palette and glass controls](docs/images/appearance.jpg)](docs/images/appearance.jpg) | [![Companions against the Moonrise wallpaper](docs/images/companions.jpg)](docs/images/companions.jpg) |
+| Choose Obsidian, Charcoal, Crystal or Alabaster. Set the refraction strength and let your wallpaper supply the accent color. | Line up one to four pets. Pick Cat, Clawd, Whale or Dragon, dress them for winter or let snow fall while you type. |
+| **Video wallpaper** | **Task feedback** |
+| [![Prism Spectrum video wallpaper](docs/images/spectrum.jpg)](docs/images/spectrum.jpg) | [![Live testing status in the title bar](docs/images/task.jpg)](docs/images/task.jpg) |
+| Lower the frame rate while reading. Pause the video during scrolling and typing, then let it resume automatically. | See editing, testing and approval states at the top. A line of light runs around the composer when work begins or ends. |
 
-Prism loads scripts through a private debugging pipe. These scripts can access chat content on the page. Run only code you trust. See the [usage guide in Chinese](使用说明.md).
+<p align="center"><img src="docs/images/pets.gif" width="480" alt="Four winter companions reacting to typing" /></p>
 
-## License and credits
+*Captured with the Mac renderer in an isolated demo window. The projects, conversations and task data are examples. GIFs are sped up.*
 
-This unofficial macOS port is based on [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.3.3, derived from [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism). OpenAI and the upstream authors do not endorse this port. Starting with v0.3.5, optional tips support YZLSHAKE’s work on the Mac port and the Star link points to this repository. All features are free. Rolling back to v0.3.4 restores the upstream author’s sponsorship panel.
+## Try it
 
-Licensed under [GPL-3.0-only](LICENSE). See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for modifications and credits.
+- **Recreate the first launch.** Under Look, choose Charcoal and Amber, set intensity to 81% and refraction to 58%, select New chat for character ripples and turn off the wallpaper.
+- **Match the cover.** Select [Aurora](docs/images/gallery.jpg), enable automatic wallpaper color sampling under Look, and pick your team under Pets. Selecting an accent manually turns off sampling.
+- **Save battery.** In [Motion](docs/images/motion.jpg), pause idle effects, free graphics resources when hidden and lower video FPS when idle. Lightweight Prism keeps the wallpaper, caret and pets while turning off character ripples, moving edge highlights and refraction.
+- **Try task feedback.** Open Motion → Task feedback and turn on progress at the top. The preview buttons demonstrate the effects locally without sending a message or running a command.
+
+| Keys | Action |
+| --- | --- |
+| ⌥⇧P | Toggle the panel |
+| 1–5 | Switch tabs while focus is inside the panel and outside a text field |
+| Esc | Dismiss a dialog or close the panel |
+
+## Updates
+
+From v0.3.4, use **System → Live UI updates → Check for updates** to request a stable release from this repository. Downloads start after confirmation. Prism verifies the project, version, file list and ECDSA P-256 signature before switching windows. You can **restore the previous UI once, offline**. Your settings and wallpaper library stay in place.
+
+The UI signature covers the update package only. Launcher and background service changes require a full app download. Installations older than v0.3.4 also need a full upgrade first.
+
+## FAQ
+
+<details>
+<summary>Why is the panel missing or the client already running?</summary>
+
+Launch Codex Prism and press ⌥⇧P. If the client is already open, wait for your tasks to finish, press ⌘Q and start Prism again. Check your Node version, app location and `~/.codex-prism/daemon.log`. A new client layout may require a compatibility update.
+
+</details>
+
+<details>
+<summary>How can I recover if the panel stops opening after an update?</summary>
+
+Quit the client. Run `npm run update:reset` from the source folder to back up the update cache. If you only have the app, press ⇧⌘G in Finder, go to `~/.codex-prism` and rename `ui-update.json` to an unused backup name. Restart to use the bundled UI. Leave the other files in place to keep your settings and gallery.
+
+</details>
+
+<details>
+<summary>Which wallpapers can I import?</summary>
+
+Use PNG, JPEG, WebP, GIF or AVIF images up to 25 MiB each, or MP4 and WebM videos up to 50 MiB each. Video playback depends on client codec support. The local gallery holds up to 16 imports.
+
+</details>
+
+<details>
+<summary>How do I disable or uninstall Prism?</summary>
+
+Quit with ⌘Q and reopen the official app from its own icon. To uninstall, remove Codex Prism.app or the extracted source folder. Back up `~/.codex-prism` before removing local settings, logs or wallpaper copies. Switch back manually if you imported a native theme.
+
+</details>
+
+## Privacy and compatibility
+
+The launcher checks the official client and loads scripts through a private pipe between processes, without opening a TCP debugging port. **These scripts can access the chat page.** Run only builds you trust. Checking for updates contacts GitHub. When [reporting an issue](https://github.com/YZLSHAKE/codex-prism-mac/issues), include your macOS, client and Prism versions and redact private details from logs and screenshots.
+
+Main-window and update tests used an isolated Apple Silicon profile with macOS 26.5.2, ChatGPT.app 26.1212.32238 and Node.js 24.15.0. Other client versions, signed-in sessions and detached windows may behave differently. See the [Chinese usage guide](使用说明.md) for details.
+
+## Development
+
+| Location | Contents |
+| --- | --- |
+| `launch.mjs`, `mac/` | Startup, Swift launcher, icon and build script |
+| `src/runtime/`, `assets/` | Panel, optics, pets and bundled media |
+| `src/cdp/`, `src/daemon/`, `src/config/` | Private pipe, window sync and local storage |
+| `src/updates/`, [tools/](tools/README.md) | Downloads, signature verification, release signing and offline recovery |
+| `test/` | Node.js tests and isolated browser regressions |
+
+```sh
+npm test
+npm run test:renderer
+npm run build
+```
+
+The renderer suite additionally needs `playwright-core` and Chrome. Set `PRISM_PREVIOUS_DIR` to an older source directory to exercise cross-version updates. [Issues](https://github.com/YZLSHAKE/codex-prism-mac/issues) are welcome for reproducible compatibility problems and feature requests.
+
+## Support and credits
+
+All features are free. Star this repository or, from v0.3.5, use **System → Support the Mac port** to leave an optional tip for **YZLSHAKE**. Rolling back to v0.3.4 restores the upstream author’s sponsorship panel.
+
+Adapted from [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.3.3, based on [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism). This port is independent of OpenAI and the upstream authors. Licensed under [GPL-3.0-only](LICENSE). See [NOTICE](NOTICE) and [third-party credits](THIRD_PARTY_NOTICES.md).
