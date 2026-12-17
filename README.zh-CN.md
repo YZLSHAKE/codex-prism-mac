@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/cover.jpg" width="100%" alt="Codex Prism for macOS · Apple Silicon" />
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.mp4"><img src="docs/images/cover.jpg" width="100%" alt="Codex Prism for macOS · Apple Silicon" /></a>
 </p>
 
 <h1 align="center">Codex Prism for macOS</h1>
@@ -22,7 +22,18 @@
 
 这是由 **YZLSHAKE** 维护的非官方移植版。独立启动器不改写官方应用包。想用回原界面，完全退出后从官方图标启动即可。
 
-[安装](#安装) · [界面预览](#界面预览) · [使用技巧](#使用技巧) · [更新与回退](#更新与回退) · [常见问题](#常见问题) · [开发与测试](#开发与测试)
+[宣传片](#宣传片) · [安装](#安装) · [界面预览](#界面预览) · [使用技巧](#使用技巧) · [更新与回退](#更新与回退) · [常见问题](#常见问题) · [开发与测试](#开发与测试)
+
+## 宣传片
+
+<p align="center">
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.mp4"><img src="docs/images/trailer.gif" width="544" alt="指针划过输入框时边缘亮起，打字时雪花跟随光标飘落" /></a><br />
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.mp4"><b>▶ 下载完整宣传片</b></a> · 00:48 · 1080p · 43 MiB · <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.srt">中英文字幕 (SRT)</a>
+</p>
+
+从输入框边光和打字落雪开始，**00:08** 打开壁纸面板，**00:16** 导入自己的 MP4，**00:23** 在本地图库切换，**00:33** 给像素伙伴编队。
+
+**v0.3.6 修复了部分 MP4 缩略图全黑的问题。** 若旧缩略图仍然是黑色，在「壁纸 → 本地」重新导入同一份原视频即可刷新，无需先删除。演示中的两段自选视频不随应用分发。
 
 ## 安装
 

@@ -197,3 +197,7 @@ Keychain signing tool, multi-window activation and offline rollback.
 The Mac sponsorship panel and Star link now identify Mac maintainer YZLSHAKE.
 Mac support images travel with the signed interface and roll back with it.
 Upstream project links and credits remain in the System panel.
+
+2026-12-18 macOS derivative 0.3.6 · GPL-3.0-only
+Improved local video thumbnails by retrying blank or black opening frames
+at the midpoint of seekable videos. Added an MP4 import regression test.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/cover.jpg" width="100%" alt="Codex Prism for macOS · Apple Silicon" />
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.mp4"><img src="docs/images/cover.jpg" width="100%" alt="Codex Prism for macOS · Apple Silicon" /></a>
 </p>
 
 <h1 align="center">Codex Prism for macOS</h1>
@@ -22,7 +22,18 @@ Give the ChatGPT / Codex desktop client a glass composer that catches the light 
 
 An unofficial Mac port maintained by **YZLSHAKE**. Prism launches the official client without modifying its app bundle. To return to the original interface, quit and reopen the client from its own icon.
 
-[Install](#install) · [Gallery](#gallery) · [Try it](#try-it) · [Updates](#updates) · [FAQ](#faq) · [Development](#development)
+[Trailer](#trailer) · [Install](#install) · [Gallery](#gallery) · [Try it](#try-it) · [Updates](#updates) · [FAQ](#faq) · [Development](#development)
+
+## Trailer
+
+<p align="center">
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.mp4"><img src="docs/images/trailer.gif" width="544" alt="The composer lights up as the pointer moves, then snow falls as you type" /></a><br />
+  <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.mp4"><b>▶ Download the trailer</b></a> · 00:48 · 1080p · 43 MiB · <a href="https://github.com/YZLSHAKE/codex-prism-mac/releases/download/v0.3.6/Codex-Prism-Mac.srt">Chinese and English subtitles (SRT)</a>
+</p>
+
+See the composer glow and snow fall as you type. Jump to **00:08** for the gallery, **00:16** to import an MP4, **00:23** to switch videos or **00:33** to pick your companions.
+
+**v0.3.6 fixes black thumbnails on some MP4 imports.** If an older preview is still black, reimport the same file under **Gallery → Local** to refresh it in place. The two custom videos in the trailer are not bundled with the app.
 
 ## Install
 

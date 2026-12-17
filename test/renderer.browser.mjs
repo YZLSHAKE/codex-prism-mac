@@ -119,6 +119,32 @@ test('System shows local support codes only on request and leaves starring to Gi
   assert.deepEqual(requests,[]);
 });
 
+test('local MP4 import sends a decoded, non-black JPEG thumbnail to the host',async t=>{
+  const page=await fixture(t);
+  await page.evaluate(()=>{
+    window.__codexPrismHostCall=raw=>{
+      const msg=JSON.parse(raw);
+      if(msg.type==='wallpaperStart')window.preview=msg.thumb;
+    };
+  });
+  await page.locator('#codex-prism-dock-host input[type=file]').setInputFiles(
+    path.resolve('assets/spectrum/Prism-Spectrum-30.mp4'));
+  await page.waitForFunction(()=>window.preview,null,{timeout:12000});
+  const preview=await page.evaluate(async()=>{
+    const img=new Image();
+    img.src='data:image/jpeg;base64,'+window.preview;
+    await img.decode();
+    const cv=document.createElement('canvas');
+    cv.width=img.naturalWidth;
+    cv.height=img.naturalHeight;
+    const ctx=cv.getContext('2d');
+    ctx.drawImage(img,0,0);
+    const pixels=ctx.getImageData(0,0,cv.width,cv.height).data;
+    return [cv.width,cv.height,pixels.some((v,i)=>i%4!==3 && v>40)];
+  });
+  assert.deepEqual(preview,[192,108,true]);
+});
+
 test('Prism Spectrum goes from an offline poster to the actual looping MP4 and back to a landscape',async t=>{
   const page=await fixture(t,{language:'zh-CN',dockWidth:380});
   page.setDefaultTimeout(8000);
