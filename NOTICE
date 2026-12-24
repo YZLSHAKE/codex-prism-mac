@@ -201,3 +201,7 @@ Upstream project links and credits remain in the System panel.
 2026-12-18 macOS derivative 0.3.6 · GPL-3.0-only
 Improved local video thumbnails by retrying blank or black opening frames
 at the midpoint of seekable videos. Added an MP4 import regression test.
+
+2026-12-24 macOS derivative 0.3.7 · GPL-3.0-only
+Added launcher privacy descriptions for requests attributed to Prism when
+running the desktop client. Validate the packaged declarations before signing.

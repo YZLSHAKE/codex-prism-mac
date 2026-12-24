@@ -37,6 +37,8 @@ See the composer glow and snow fall as you type. Jump to **00:08** for the galle
 
 ## Install
 
+> **Crashes when starting dictation or voice mode?** [Download the full Mac app](https://github.com/YZLSHAKE/codex-prism-mac/releases/latest/download/Codex-Prism-Mac.zip). Quit the client with ⌘Q, replace Codex Prism.app and relaunch it. v0.3.7 adds the missing microphone and other privacy descriptions to the launcher. Live UI updates cannot replace an older launcher. macOS may show Codex Prism on the permission prompt. If you previously declined, check System Settings → Privacy & Security → Microphone.
+
 You need an **Apple Silicon Mac, macOS 13 or later, [Node.js 22+](https://nodejs.org/en/download)** and a compatible official desktop client. Keep `ChatGPT.app` or `Codex.app` in `/Applications` or `~/Applications`. Run `node -v` in Terminal to check your Node version.
 
 1. [Download Codex-Prism-Mac.zip](https://github.com/YZLSHAKE/codex-prism-mac/releases/latest/download/Codex-Prism-Mac.zip), unzip it and drag **Codex Prism.app** to Applications.

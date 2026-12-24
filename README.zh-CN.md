@@ -37,6 +37,8 @@
 
 ## 安装
 
+> **听写或语音模式闪退？** 请[下载完整 Mac 应用](https://github.com/YZLSHAKE/codex-prism-mac/releases/latest/download/Codex-Prism-Mac.zip)，按 ⌘Q 完全退出客户端，替换旧的 Codex Prism.app 后重新启动。v0.3.7 在启动器中补齐了麦克风等用途说明，界面热更新无法修复旧启动器。macOS 可能以 Codex Prism 的名义请求权限，请按需选择。若此前拒绝了麦克风访问，可在「系统设置 → 隐私与安全性 → 麦克风」中检查对应应用。
+
 需要 **Apple Silicon Mac、macOS 13 或更高版本、[Node.js 22 或更高版本](https://nodejs.org/zh-cn/download)**，以及兼容的官方桌面客户端。将 `ChatGPT.app` 或 `Codex.app` 放在 `/Applications` 或 `~/Applications`。可在终端运行 `node -v` 查看版本。
 
 1. [下载 Codex-Prism-Mac.zip](https://github.com/YZLSHAKE/codex-prism-mac/releases/latest/download/Codex-Prism-Mac.zip)，解压后将 **Codex Prism.app** 拖入“应用程序”。
