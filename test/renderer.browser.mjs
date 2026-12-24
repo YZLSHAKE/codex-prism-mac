@@ -2370,6 +2370,68 @@ test('shortcut icon card offers a standalone tool on older hosts and only sends 
   assert.deepEqual(requests,[]);
 });
 
+test('full installs explain why only in the checking dock and allow reopening without downloading',async t=>{
+  const page=await fixture(t,{language:'zh-CN',dockWidth:380,motionLevel:'off'});
+  page.setDefaultTimeout(4500);
+  await page.setViewportSize({width:820,height:515});
+  await page.evaluate(()=>{
+    window.actions=[];
+    window.__codexPrismHostCall=raw=>{const m=JSON.parse(raw);if(m.type==='uiUpdate')actions.push(m.action);};
+  });
+  await page.keyboard.press('Alt+Shift+p');
+  await page.locator('[data-tab=system]').click();
+  const card=page.locator('.update-card'), dialog=page.getByRole('alertdialog');
+  const report=phase=>page.evaluate(phase=>window.__codexPrismUpdateState({phase,base:'0.3.7',current:'0.3.7',available:'1.2.3'}),phase);
+  await report('incompatible');
+  assert.equal(await dialog.count(),0);
+  await card.getByRole('button',{name:'检查更新'}).click();
+  await report('checking');
+  await report('incompatible');
+  assert.match(await dialog.innerText(),/无法替换启动器/);
+  assert.match(await dialog.innerText(),/Codex-Prism-Mac.zip/);
+  assert.match(await dialog.innerText(),/⌘Q/);
+  assert.doesNotMatch(await dialog.innerText(),/麦克风/);
+  const link=dialog.getByRole('link',{name:'打开发布页'});
+  assert.equal(await link.getAttribute('href'),'https://github.com/YZLSHAKE/codex-prism-mac/releases/latest');
+  assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+  assert.equal(await dialog.locator('li').count(),3);
+  assert.ok(await dialog.locator('.dock-group').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await page.keyboard.press('Escape');
+  assert.equal(await dialog.count(),0);
+  await report('incompatible');
+  assert.equal(await dialog.count(),0);
+  await card.getByRole('button',{name:'查看安装步骤'}).click();
+  await dialog.getByRole('button',{name:'稍后'}).click();
+  for (const phase of ['current','network','timeout','available']) {
+    await card.getByRole('button',{name:'检查更新'}).click();
+    await report(phase);
+    assert.equal(await dialog.count(),0);
+  }
+  assert.deepEqual(await page.evaluate(()=>actions),Array(5).fill('check'));
+});
+
+test('only pre-fix launchers need the microphone reminder after a live UI install',async t=>{
+  const page=await fixture(t,{language:'en',dockWidth:380,motionLevel:'off'});
+  page.setDefaultTimeout(4500);
+  await page.setViewportSize({width:820,height:460});
+  const dialog=page.getByRole('alertdialog');
+  const installed=(base,restore)=>page.evaluate(({base,restore})=>window.__codexPrismUpdateState(
+    {base,phase:'installed',current:'0.3.8',previous:base},restore),{base,restore});
+  await installed('0.3.6',false);
+  assert.equal(await dialog.count(),0);
+  for(const base of ['0.3.4','0.3.5','0.3.6']){
+    await installed(base,true);
+    assert.match(await dialog.innerText(),/microphone/);
+    await dialog.getByRole('button',{name:'Later'}).click();
+    await page.locator('.update-card').getByRole('button',{name:'Installation steps'}).click();
+    await page.keyboard.press('Escape');
+  }
+  await installed('0.3.7',true);
+  assert.equal(await dialog.count(),0);
+  assert.equal(await page.locator('.install-steps').count(),0);
+  assert.equal(await page.locator('.update-card').getByRole('button',{name:'Installation steps'}).count(),0);
+});
+
 test('the System card checks only on trusted clicks, confirms updates and can roll back without a page reload',async t=>{
   const page=await fixture(t,{language:'zh-CN',dockWidth:380});
   page.setDefaultTimeout(4800);

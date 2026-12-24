@@ -205,3 +205,7 @@ at the midpoint of seekable videos. Added an MP4 import regression test.
 2026-12-24 macOS derivative 0.3.7 · GPL-3.0-only
 Added launcher privacy descriptions for requests attributed to Prism when
 running the desktop client. Validate the packaged declarations before signing.
+
+2026-12-24 macOS derivative 0.3.8 · GPL-3.0-only
+Show full-install instructions in the update panel and remind users of
+pre-0.3.7 launchers to replace the app for the microphone fix.

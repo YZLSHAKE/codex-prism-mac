@@ -589,6 +589,10 @@ function supportCard(ui) {
   group.append(panel);
   return group;
 }
+// These Mac launchers predate the native microphone usage description.
+function legacyLauncher(state) {
+  return /^0[.]3[.][456]$/.test(state.base);
+}
 function updateCard(ui) {
   const {phase,current,previous,available,bytes,published,base}=ui.update;
   const busy=['checking','fetching','applying'].includes(phase);
@@ -618,7 +622,7 @@ function updateCard(ui) {
     offline:['守护进程未响应，请检查 Prism 是否运行。','No response from the Prism service.'],
   };
   const detail=note(text(...(messages[phase]||messages.idle)));
-  if(base && base!==current)detail.append(' ',text('后台仍为 v'+base+'，热更新只替换界面。','Service v'+base+' is unchanged by UI updates.'));
+  if(base && base!==current && !legacyLauncher(ui.update))detail.append(' ',text('后台仍为 v'+base+'，热更新只替换界面。','Service v'+base+' is unchanged by UI updates.'));
   detail.setAttribute('role','status');
   const check=button('chip',text('检查更新','Check for updates'),ev=>ui.requestUpdate(ev,'check'),icon('reload',14),text('检查更新','Check for updates'));
   check.disabled=busy;
@@ -628,6 +632,10 @@ function updateCard(ui) {
       if(ev.isTrusted) ui.ask(question,title,event=>ui.requestUpdate(event,action,version,current));
     });
     actions.append(b);
+  }
+  if (phase==='incompatible' || legacyLauncher(ui.update)) {
+    if (legacyLauncher(ui.update)) detail.append(' ',text('语音修复仍需替换 v'+base+' 启动器。','Replace launcher v'+base+' for the microphone fix.'));
+    actions.append(button('chip',text('查看安装步骤','Installation steps'),ui.installHelp));
   }
   if(phase==='available')confirm('install',available,text('更新到 v','Install v')+available,
     text('从 GitHub 下载并在所有窗口运行 v'+available+' 的界面代码？保留当前设置，可回退一次。','Download v'+available+' from GitHub and run its UI code in all windows? Settings stay in place. One rollback is available.'));

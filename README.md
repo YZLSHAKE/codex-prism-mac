@@ -97,6 +97,8 @@ Open **Gallery → Scenes** to try Aurora, Afterglow, Moonrise, Haze, Dunes or L
 
 ## Updates
 
+After installing the v0.3.8 UI on launchers v0.3.4–v0.3.6, follow the full app replacement instructions. If you choose **Later**, reopen them under **System → Live UI updates → Installation steps**. The full v0.3.7 app already includes the voice fix.
+
 From v0.3.4, use **System → Live UI updates → Check for updates** to request a stable release from this repository. Downloads start after confirmation. Prism verifies the project, version, file list and ECDSA P-256 signature before switching windows. You can **restore the previous UI once, offline**. Your settings and wallpaper library stay in place.
 
 The UI signature covers the update package only. Launcher and background service changes require a full app download. Installations older than v0.3.4 also need a full upgrade first.

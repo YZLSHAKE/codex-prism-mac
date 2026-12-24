@@ -6,7 +6,7 @@ function mountPrismDock() {
   host.id = 'codex-prism-dock-host';
   const shadow = host.attachShadow({mode:'open'});
   let open = false, activeTab = 'appearance', previous, titlebar;
-  let importing = false, updateTimer, iconTimer;
+  let importing = false, checkingHere = false, updateTimer, iconTimer;
   let toastTimer, busyTimer, confirmNode, dragging, lastRender, lastWidth, positionId;
   const views = {appearance:appearanceView,wallpaper:wallpaperView,motion:motionView,mascot:mascotView,system:systemView};
   const opener = button('trigger','Prism Dock',()=>setOpen(!open),mark());
@@ -35,7 +35,7 @@ function mountPrismDock() {
   shadow.append(el('style','',DOCK_CSS),opener,panel,upload);
   doc.body.append(host);
   const ui = {
-    filter:'all',busy:false,toast,hide,ask,refresh:()=>render(true),
+    filter:'all',busy:false,toast,hide,ask,installHelp,refresh:()=>render(true),
     update:{phase:'idle',current:UI_VERSION,bytes:0},requestUpdate,repairIcon,
     pick:()=>upload.click(),
     loading() {
@@ -139,6 +139,7 @@ function mountPrismDock() {
       render(true);
       panel.focus({preventScroll:true});
     } else {
+      checkingHere=false;
       dismiss();
       notice.hidden=true;
       if (restore) (previous?.isConnected ? previous : opener).focus({preventScroll:true});
@@ -148,6 +149,8 @@ function mountPrismDock() {
   function updateState(state,restore=false) {
     clearTimeout(updateTimer);
     clearTimeout(iconTimer);
+    const checked=checkingHere && state.phase!=='checking';
+    if (checked) checkingHere=false;
     ui.update=state;
     if(state.iconRepair==='busy') {
       iconTimer=setTimeout(()=>iconState('failed'),25000);
@@ -157,6 +160,10 @@ function mountPrismDock() {
     }
     if (restore && !open && !doc.hidden) { activeTab='system';setOpen(true); }
     else if (activeTab==='system') render(true);
+    if (!open || activeTab!=='system' || confirmNode || doc.hidden) return;
+    const checkedAgain=checked && state.phase==='current';
+    const justInstalled=restore && state.phase==='installed';
+    if ((checked && state.phase==='incompatible') || (legacyLauncher(state) && (justInstalled || checkedAgain))) installHelp();
   }
   function systemClick(event) {
     return event instanceof MouseEvent && event.isTrusted && panel.contains(event.currentTarget) &&
@@ -175,6 +182,7 @@ function mountPrismDock() {
   }
   function requestUpdate(event,action,version,current) {
     if(!systemClick(event)) return;
+    checkingHere=action==='check';
     const phase=action==='check'?'checking':action==='install'?'fetching':'applying';
     updateState({...ui.update,phase});
     if(!sendHost({type:'uiUpdate',action,access:updateAccess,version,current}))updateState({...ui.update,phase:'offline'});
@@ -192,13 +200,30 @@ function mountPrismDock() {
     main.inert=rail.inert=head.inert=false;
   }
   function ask(message,yes,run) {
-    dismiss();
-    const cancel = button('chip',text('取消','Cancel'),()=>{dismiss();panel.focus();});
     const okay = button('chip primary',yes,event=>{
       if(!(event instanceof MouseEvent) || !event.isTrusted || event.currentTarget!==okay) return;
       run(event);dismiss();
     });
-    confirmNode=el('div','question',el('div','dock-group',el('strong','',message),el('div','wrap',cancel,okay)));
+    question(message,okay,text('取消','Cancel'));
+  }
+  function installHelp() {
+    const reason=legacyLauncher(ui.update) ?
+      text('界面热更新不会替换启动器。你的启动器 v'+ui.update.base+' 缺少麦克风用途说明，使用听写或语音时可能闪退。',
+        'A UI update cannot replace launcher v'+ui.update.base+'. It lacks a microphone usage description, so dictation or voice mode may crash.') :
+      text('当前版本无法通过界面热更新安装。热更新只能更换界面，无法替换启动器或后台程序。',
+        'This release needs a full install. Live updates can only replace the interface, not the launcher or service.');
+    const steps=el('ol','install-steps',
+      el('li','',text('在发布页下载并解压 Codex-Prism-Mac.zip。','Download and unzip Codex-Prism-Mac.zip from Releases.')),
+      el('li','',text('保存工作，按 ⌘Q 完全退出 ChatGPT / Codex。','Save your work and quit ChatGPT / Codex with ⌘Q.')),
+      el('li','',text('用新版替换原来的 Codex Prism.app，再从它启动。','Replace the old Codex Prism.app and relaunch it.')));
+    const link=el('a','chip primary',text('打开发布页','Open release page'));
+    Object.assign(link,{href:'https://github.com/YZLSHAKE/codex-prism-mac/releases/latest',target:'_blank',rel:'noopener noreferrer'});
+    question(text('需要替换完整应用','Full app update required'),link,text('稍后','Later'),note(reason),steps);
+  }
+  function question(message,primary,cancelLabel,...details) {
+    dismiss();
+    const cancel=button('chip',cancelLabel,()=>{dismiss();panel.focus();});
+    confirmNode=el('div','question',el('div','dock-group',el('strong','',message),...details,el('div','wrap',cancel,primary)));
     confirmNode.setAttribute('role','alertdialog');
     confirmNode.setAttribute('aria-label',message);
     main.inert=rail.inert=head.inert=true;
@@ -215,6 +240,7 @@ function mountPrismDock() {
   }
   function show(id) {
     if (!views[id] || config.hiddenTabs.includes(id) || confirmNode) return;
+    if (id!=='system') checkingHere=false;
     const changed=activeTab!==id;
     activeTab=id;
     render(true);
