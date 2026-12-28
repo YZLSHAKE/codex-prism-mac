@@ -415,6 +415,32 @@ test('26.1212 probe distinguishes layout failures from intentional opt-outs',asy
   assert.deepEqual((await inspect()).issues,[]);
 });
 
+test('26.1218 backing fill clears behind video and images without removing the pane outline',async t=>{
+  const page=await fixture(t,{themeMode:'light'});
+  await page.addStyleTag({content:`
+    [data-app-shell-frame]{isolation:isolate}
+    [data-app-shell-surface-backing]::before,[data-app-shell-surface-backing]::after{content:"";position:absolute;inset:0}
+    [data-app-shell-surface-backing]::before{z-index:-1;background:var(--color-surface)}
+    [data-app-shell-surface-backing]::after{z-index:45;outline:1px solid var(--color-border)}
+  `});
+  const paint=()=>page.locator('[data-app-shell-surface-backing]').evaluate(el=>[
+    getComputedStyle(el,'::before').backgroundColor,getComputedStyle(el,'::after').outline
+  ]);
+  const original=await paint();
+  assert.match(original[0],/^rgb\(/);
+  assert.match(original[1],/solid/);
+  const cfg=normalizeConfig({themeMode:'light',wallpaper:{enabled:true,...SPECTRUM}});
+  await transferWallpaper({evaluate:code=>page.evaluate(code)},cfg);
+  await page.evaluate(c=>window.__codexPrismApplyHostState(c,true),cfg);
+  await page.waitForFunction(()=>document.querySelector('video.cp-wp-media')?.currentTime>0);
+  assert.deepEqual(await paint(),[transparent,original[1]]);
+  await hostPatch(page,{themeMode:'dark',wallpaper:{enabled:true,scene:'aurora'}});
+  await page.locator('img.cp-wp-media').evaluate(img=>img.decode());
+  assert.equal((await paint())[0],transparent);
+  await hostPatch(page,{themeMode:'light',wallpaper:{enabled:false}});
+  assert.deepEqual(await paint(),original);
+});
+
 test('wallpaper shows through the backing and the conversation, then restores the shell',async t => {
   const page = await fixture(t,{wallpaper:{enabled:true,scene:'aurora'}});
   await page.locator('.cp-wp-media').evaluate(img=>img.decode());
